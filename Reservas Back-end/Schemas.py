@@ -7,3 +7,9 @@ class ReservaCreate(BaseModel):
     telefono: str
     oferta_id: int
     cantidad_personas: int
+    fecha_viaje: str
+
+
+class AdminLogin(BaseModel):
+    usuario: str
+    password: str

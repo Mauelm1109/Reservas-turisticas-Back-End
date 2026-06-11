@@ -18,4 +18,16 @@ def get_db():
 @router.get("/")
 def listar_ofertas(db: Session = Depends(get_db)):
     ofertas = db.query(Oferta).all()
-    return ofertas
+
+    return [
+        {
+            "id": o.id,
+            "nombre": o.nombre,
+            "descripcion_corta": o.descripcion_corta,
+            "descripcion_general": o.descripcion_general,
+            "imagen_url": o.imagen_url,
+            "precio": o.precio,
+            "duracion": o.duracion
+        }
+        for o in ofertas
+    ]
